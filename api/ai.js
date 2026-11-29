@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: { message: 'POST only' } });
   if (!key) return res.status(503).json({ error: { message: 'Server has no GEMINI_API_KEY set' } });
   const { model, body } = req.body || {};
-  const m = /^[a-z0-9.\-]{3,60}$/i.test(model || '') ? model : 'gemini-2.5-flash';
+  const m = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body || {}),
